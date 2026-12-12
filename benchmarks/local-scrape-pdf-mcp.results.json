@@ -1,0 +1,22 @@
+{
+  "measuredAt": "2026-12-12T04:34:19.864Z",
+  "htmlToMarkdown": {
+    "rawBytes": 34739,
+    "markdownBytes": 978,
+    "rawTokensEst": 8685,
+    "markdownTokensEst": 245,
+    "tokenReductionPct": 97.2,
+    "tablesExtracted": 1,
+    "tableRowsExtracted": 15,
+    "structuredFieldsExtracted": 3,
+    "latencyMs": 3.88
+  },
+  "pdfToJson5Pages": {
+    "popplerEngine": "poppler-pdftotext",
+    "popplerLatencyMs": 38.04,
+    "popplerTablesExtracted": 5,
+    "pureJsEngine": "pure-js",
+    "pureJsLatencyMs": 0.73,
+    "pureJsTablesExtracted": 5
+  }
+}

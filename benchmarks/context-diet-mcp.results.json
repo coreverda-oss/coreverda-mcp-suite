@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-12-12T04:07:17.737Z",
+  "tokenizer": "o200k_base (js-tiktoken)",
+  "perServer": [
+    {
+      "server": "crm",
+      "tools": 36,
+      "schemaTokens": 15110
+    },
+    {
+      "server": "devops",
+      "tools": 25,
+      "schemaTokens": 10528
+    },
+    {
+      "server": "filesystem",
+      "tools": 16,
+      "schemaTokens": 2972
+    },
+    {
+      "server": "memory",
+      "tools": 9,
+      "schemaTokens": 1763
+    }
+  ],
+  "downstreamTools": 86,
+  "gatewayTools": 5,
+  "schemaTokensPerTurn": {
+    "direct": 30367,
+    "gateway": 254,
+    "saved": 30113,
+    "savingsPct": 99.2
+  },
+  "session": {
+    "turns": 10,
+    "direct": 303670,
+    "gateway": 2540,
+    "saved": 301130
+  },
+  "responseCompression": {
+    "tool": "crm__list_invoice (200 rows)",
+    "directTokens": 28230,
+    "gatewayTokens": 14414,
+    "savingsPct": 48.9,
+    "lossless": true
+  },
+  "endToEndTask": {
+    "description": "find + schema + call list_invoice(200) over 3 model turns",
+    "direct": 119331,
+    "gateway": 15752,
+    "savingsPct": 86.8,
+    "gatewayLatencyMs": 51.7
+  },
+  "tokenReportAgrees": true
+}

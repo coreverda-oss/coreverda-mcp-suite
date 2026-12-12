@@ -1,0 +1,41 @@
+{
+  "generated": "2026-12-12T04:36:06.958Z",
+  "runs": [
+    {
+      "memories": 500,
+      "topK": 5,
+      "iterations": 300,
+      "write_total_ms": 27.8,
+      "write_per_memory_ms": 0.056,
+      "cold_load_ms": 7.64,
+      "recall_avg_ms": 0.067,
+      "recall_p50_ms": 0.043,
+      "recall_p95_ms": 0.14,
+      "recall_max_ms": 2.702,
+      "full_history_tokens": 19787,
+      "topk_tokens": 199,
+      "token_reduction_pct": 99,
+      "log_bytes": 159147,
+      "node": "v24.22.3",
+      "platform": "linux-x64"
+    },
+    {
+      "memories": 5000,
+      "topK": 5,
+      "iterations": 200,
+      "write_total_ms": 199.7,
+      "write_per_memory_ms": 0.04,
+      "cold_load_ms": 90.9,
+      "recall_avg_ms": 0.424,
+      "recall_p50_ms": 0.344,
+      "recall_p95_ms": 0.773,
+      "recall_max_ms": 5.019,
+      "full_history_tokens": 198808,
+      "topk_tokens": 203,
+      "token_reduction_pct": 99.9,
+      "log_bytes": 1595231,
+      "node": "v24.22.3",
+      "platform": "linux-x64"
+    }
+  ]
+}
