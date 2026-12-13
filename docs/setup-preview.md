@@ -37,8 +37,14 @@ Context Diet v1.0.0 compacts text lossily. Paging returns retained compacted tex
 
 ## Product details
 
-Follow these pages for current pricing, licence scope and final checkout totals.
-- [Context Diet MCP](https://kits.coreverda.com.au/context-diet-mcp)
-- [Local Memory MCP](https://kits.coreverda.com.au/local-memory-mcp)
-- [Local Scrape & PDF-to-JSON MCP](https://kits.coreverda.com.au/local-scrape-pdf-mcp)
-- [AI Bottleneck MCP Suite 3-Pack](https://kits.coreverda.com.au/mcp-suite-bundle)
+Follow these individual release pages for current pricing, licence scope and final checkout totals.
+
+- [Context Diet MCP](https://coreverda.gumroad.com/l/context-diet-mcp)
+- [Local Memory MCP](https://coreverda.gumroad.com/l/local-memory-mcp)
+
+## Historical release references
+
+The Local Scrape configuration above is retained as a historical example. The following destinations' current release files, claims and terms remain unverified; purchase is not recommended until their release owners reconcile them.
+
+- [Local Scrape & PDF-to-JSON MCP — historical listing](https://kits.coreverda.com.au/local-scrape-pdf-mcp)
+- [AI Bottleneck MCP Suite 3-Pack — historical listing](https://kits.coreverda.com.au/mcp-suite-bundle)

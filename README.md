@@ -6,12 +6,11 @@ Prices, offers, licence scope and availability can change. Follow the product li
 
 | Product | What it addresses | Recorded fixture result | Current price | Product details |
 |---|---|---|---|---|
-| **Context Diet MCP** | Tool-schema bloat from connecting many MCP servers | 86 tools: **30,367 → 254** schema tokens per turn (**99.2%** less) | See product page | [Get it](https://kits.coreverda.com.au/context-diet-mcp) |
-| **Local Memory MCP** | Agents forgetting between sessions and IDEs | Recall over 500 memories in **~0.07 ms** avg; **99%** fewer tokens than replaying history | See product page | [Get it](https://kits.coreverda.com.au/local-memory-mcp) |
-| **Local Scrape & PDF-to-JSON MCP** | Noisy web pages and PDFs eating context | HTML **8,685 → 245** tokens (**97.2%** less); 5-page PDF to JSON in **38 ms** | See product page | [Get it](https://kits.coreverda.com.au/local-scrape-pdf-mcp) |
-| **AI Bottleneck MCP Suite (3-Pack)** | All three in one download | All three tools | See product page | [Get the bundle](https://kits.coreverda.com.au/mcp-suite-bundle) |
+| **Context Diet MCP** | Tool-schema bloat from connecting many MCP servers | 86 tools: **30,367 → 254** schema tokens per turn (**99.2%** less) | See product page | [Get it](https://coreverda.gumroad.com/l/context-diet-mcp) |
+| **Local Memory MCP** | Agents forgetting between sessions and IDEs | Recall over 500 memories in **~0.07 ms** avg; **99%** fewer tokens than replaying history | See product page | [Get it](https://coreverda.gumroad.com/l/local-memory-mcp) |
+The individual release links above are the current references for Context Diet and Local Memory. Check each release page for its price, licence and delivery terms. Source is included in the reviewed individual ZIPs, with test (`npm test`) and benchmark (`npm run bench`) commands.
 
-Secure checkout by Stripe. Instant download after payment. Full source included in the paid ZIP, each with its own automated test suite (`npm test`) and benchmark (`npm run bench`).
+Local Scrape and the 3-Pack remain historical references below. Their current releases and terms have not been reconciled; purchase is not recommended until their release owners complete that check.
 
 > This repository is the public showcase: docs, architecture, setup previews and the raw benchmark results. The paid server source is **not** in this repo.
 
@@ -32,20 +31,23 @@ One local MCP server in front of all your others. Your client sees **5 small met
 
 In the reviewed Context Diet v1.0.0 ZIP, compaction can remove nulls, empty values and array entries. `get_full_result` pages the retained, already-compacted text; it cannot recover removed values or original formatting. Call the original server directly when exact values matter.
 Uses the same `mcpServers` config format as Claude Desktop and Cursor, so you paste your existing block in.
-**[Buy Context Diet MCP →](https://kits.coreverda.com.au/context-diet-mcp)**
+**[Buy Context Diet MCP →](https://coreverda.gumroad.com/l/context-diet-mcp)**
 
 ### 2. Local Memory MCP
 Persistent project memory in plain local files under `~/.coreverda-memory`, with configuration examples for MCP clients. The store is not encrypted; keep backups and check access permissions.
 Tools: `remember` · `recall` (BM25 + recency + importance) · `list_memories` · `forget` · `handoff_brief` · `memory_stats`.
-**[Buy Local Memory MCP →](https://kits.coreverda.com.au/local-memory-mcp)**
+**[Buy Local Memory MCP →](https://coreverda.gumroad.com/l/local-memory-mcp)**
 
-### 3. Local Scrape & PDF-to-JSON MCP
-Turn web pages, small same-origin docs sites and local PDFs into clean Markdown and deterministic JSON. No LLM calls, no API keys. SSRF guard and `robots.txt` respected by default.
-Tools: `scrape_url` · `extract_structured` · `crawl_site` · `pdf_to_json` · `batch_extract` · `cache_stats`.
-**[Buy Local Scrape & PDF-to-JSON MCP →](https://kits.coreverda.com.au/local-scrape-pdf-mcp)**
+### 3. Local Scrape & PDF-to-JSON MCP — historical reference
+The recorded design converts web pages, small same-origin docs sites and local PDFs into Markdown and deterministic JSON, without LLM calls or API keys, with an SSRF guard and `robots.txt` handling.
+Recorded tools: `scrape_url` · `extract_structured` · `crawl_site` · `pdf_to_json` · `batch_extract` · `cache_stats`.
 
-### Bundle: AI Bottleneck MCP Suite 3-Pack
-All three servers in one ZIP with a suite quick-start. **[Buy the 3-Pack →](https://kits.coreverda.com.au/mcp-suite-bundle)**
+### Historical release references
+
+These destinations are retained for history. Their current release files, claims and terms remain unverified, and purchase is not recommended until their release owners reconcile them.
+
+- [Local Scrape & PDF-to-JSON MCP — historical listing](https://kits.coreverda.com.au/local-scrape-pdf-mcp)
+- [AI Bottleneck MCP Suite 3-Pack — historical listing](https://kits.coreverda.com.au/mcp-suite-bundle)
 
 ## Benchmarks
 
@@ -83,7 +85,7 @@ See [`docs/setup-preview.md`](docs/setup-preview.md) for configuration examples.
 **Which clients work?** The ZIPs contain stdio configuration examples. These do not establish compatibility with every version of every client; check your intended combination using fictional data.
 **What licence is included?** The reviewed individual Context Diet and Local Memory v1.0.0 downloads carry a personal licence for one individual on their own devices. Team rights, redistribution and third-party hosted services are not included. Read each ZIP's complete licence; check bundle terms separately.
 **Is it a subscription?** These are one-off digital downloads. See each product page for current terms and delivery details.
-**Support?** Email coreverda@gmail.com with your Stripe receipt.
+**Support?** Email coreverda@gmail.com with your purchase receipt.
 
 ## Keywords
 mcp · model-context-protocol · mcp-server · claude · claude-desktop · claude-code · cursor · windsurf · ai-agents · token-optimization · context-window · agent-memory · web-scraping · pdf-to-json · local-first
