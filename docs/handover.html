@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The handover challenge · Coreverda</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103931;--paper:#f6f4eb;--lime:#dbf694;--muted:#45665e;--line:#c6d4ca;--white:#fffefa;--gold:#ffd395}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}
+button{border:1px solid var(--ink);border-radius:9px;font-weight:650;padding:11px 17px;background:transparent;cursor:pointer;min-height:45px}
+button:hover:not(:disabled),button[aria-pressed=true],button.primary{background:var(--ink);color:white}
+button.primary:hover{background:#205746}button:disabled{cursor:default}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;font-weight:650}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #e5862e;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1100px,92%);margin:auto}
+header,nav,.row,.brand,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-1.2px;font-weight:780;gap:9px}
+.brand svg{width:31px;height:31px}
+nav{gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--white)}
+nav button{padding:7px 15px;font-size:14px;border:none;min-height:39px}
+main{padding:44px 0 0}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2{font:normal clamp(36px,5.4vw,69px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h1{margin:12px 0 14px;max-width:900px}
+h2{font-size:clamp(30px,3.5vw,46px)}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.025em}
+.sub{max-width:710px;color:var(--muted);font-size:17px}
+.kicker,small,time{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.kicker{color:var(--muted)}.row{justify-content:space-between}
+.grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:20px;margin:30px 0 26px;align-items:stretch}
+.box{border-radius:21px;padding:clamp(21px,3.1vw,38px);background:var(--white);border:1px solid var(--line);min-width:0}
+.dark{background:var(--ink);color:#fffef5;border-color:var(--ink)}
+.dark .kicker,.dark time,.dark small{color:var(--lime)}
+.dark h2{margin:18px 0 25px}
+.entry{display:grid;grid-template-columns:56px 1fr;gap:14px;border-top:1px solid #ffffff38;padding:17px 0}
+.entry p{font-size:17px}
+.entry time{padding-top:4px;letter-spacing:.02em;font-size:14px}
+.progress{display:flex;gap:5px}.progress span{background:#d4ded5;width:32px;height:6px;border-radius:8px}.progress .current{background:#387767}
+#question{margin:18px 0;font:normal clamp(25px,3vw,33px)/1.13 Georgia,serif;letter-spacing:-.03em}
+.answers{display:grid;gap:9px}
+.answers button{display:flex;text-align:left;align-items:center;font-size:16px;font-weight:530;gap:13px;border-color:var(--line);padding:13px;line-height:1.35}
+.answers b{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--paper);color:var(--ink);font:700 14px ui-monospace,monospace;border-radius:6px}
+.answers .right{background:#e4f5c6;border-color:#689643}.answers .wrong{background:#fff0d4;border-color:#b36320}
+#verdict{padding:13px 0 0}#verdict p{margin:6px 0 16px}
+#verdict:focus,#question:focus,#finished:focus,#builder h1:focus{outline:none}
+.tip{color:var(--muted);font-size:14px}
+#finished{margin:26px 0}#finished strong{color:var(--lime);font:normal 64px Georgia,serif;letter-spacing:-.04em}
+#finished p{margin:8px 0 20px}.dark button.primary{background:var(--lime);color:var(--ink)}.dark button:not(.primary){border-color:#b9d0c7}.dark button:hover:not(:disabled){background:white;color:var(--ink)}
+label{display:block;margin-bottom:15px;font-size:14px;font-weight:670}
+textarea{display:block;min-height:70px;resize:vertical;width:100%;padding:10px 12px;border:1px solid #a9bfb1;background:#fff;border-radius:8px;font-weight:400;font-size:16px;line-height:1.35;margin-top:5px}
+#brief{font:18px/1.45 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0}
+#output{align-self:start}
+.actions button{font-size:14px}
+.status{margin-top:14px;min-height:24px;font-size:14px}
+#fallback{height:230px;color:var(--ink)}
+#product{border-top:1px solid var(--line);margin-top:36px;padding:28px 0;display:grid;grid-template-columns:1fr 1.6fr;gap:22px}
+#product h3{margin:6px 0 14px}#product p{font-size:15px;color:var(--muted);max-width:650px}
+footer{font-size:13px;padding:17px 0 30px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:760px){
+header{padding:16px 0}main{padding-top:25px}.grid,#product{grid-template-columns:1fr;gap:12px;margin:22px 0 15px}.entry{padding:12px 0;grid-template-columns:49px 1fr;gap:8px}.entry:last-child{padding-bottom:0}.entry p{font-size:16px}.dark h2{margin:10px 0 15px}.box{border-radius:16px}.sub{font-size:16px}nav button{font-size:13px;padding:6px 12px}.brand{font-size:21px}#product{padding-bottom:12px}#question{margin:11px 0}.actions{gap:7px}
+}
+@media(max-width:475px){header{gap:10px}nav{width:100%}nav button{flex:1}h1{font-size:38px}.row{gap:8px}.kicker,small{font-size:11px}.actions button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103931"/><g stroke="#dbf694" stroke-width="3" stroke-linecap="round" fill="none"><path d="M10 11h16M10 18h11M10 25h6"/><circle cx="25" cy="25" r="2.3" fill="#dbf694"/></g></svg>Coreverda</div>
+<nav aria-label="Workspace"><button id="showQuiz" aria-pressed="true">Challenge</button><button id="showBuilder" aria-pressed="false">Brief builder</button></nav>
+</header>
+<noscript>Open the three questions and template in <a href="https://github.com/coreverda-oss/coreverda-mcp-suite/blob/main/docs/handover-challenge.md">the text edition</a>, or use a browser with JavaScript enabled.</noscript>
+<main>
+<section id="game">
+<div class="kicker">The handover challenge &nbsp; / &nbsp; Fictional job</div>
+<h1>80 menus. One print run.</h1>
+<p class="sub">Your AI assistant has a new chat and a patchy memory. Make three calls for the café before a small mistake gets expensive.</p>
+<div id="round" class="grid">
+<article class="box dark">
+<div class="row"><small>Job file &nbsp; / &nbsp; Café menu</small><small id="step"></small></div>
+<h2 id="title"></h2><div id="notes"></div>
+</article>
+<article class="box">
+<div class="row"><small class="kicker" id="progressLabel"></small><div aria-hidden="true" class="progress"><span></span><span></span><span></span></div></div>
+<h2 id="question" tabindex="-1"></h2>
+<div class="answers" id="answers"></div>
+<div id="verdict" tabindex="-1" hidden><h3 id="result"></h3><p id="reason"></p><button id="next" class="primary">Next decision →</button></div>
+</article>
+</div>
+<section id="finished" class="box dark" tabindex="-1" hidden>
+<small>Your first choices</small>
+<div><strong id="score"></strong></div>
+<h2 id="outcome"></h2><p id="lesson"></p>
+<div class="actions"><button id="buildNow" class="primary">Build a brief →</button><button id="share">Copy score &amp; challenge link</button><button id="restart">Play again</button></div>
+<div class="status" role="status" id="scoreStatus"></div>
+</section>
+<p class="tip">The <button id="shortcut" style="font:inherit;padding:0;border:0;text-decoration:underline;min-height:30px">brief builder</button> works independently of your score. Use it on your next project.</p>
+</section>
+<section id="builder" hidden>
+<div class="kicker">Five lines &nbsp; / &nbsp; Handover template</div>
+<h1 tabindex="-1" id="builderTitle">Pick up where you left off.</h1>
+<p class="sub">Replace the café example with de-identified notes. Leave out personal information and secrets. Save a copy before closing. This tool has no autosave or AI connection.</p>
+<div class="grid">
+<div class="box"><div id="fields"></div>
+<div class="actions"><button id="example">Restore example</button><button id="clear">Clear fields</button><button id="undo" hidden>Undo</button></div></div>
+<div id="output" class="box dark"><div class="row"><small>Next session</small><small id="count"></small></div>
+<div id="brief"></div>
+<div class="actions"><button id="copy" class="primary">Copy brief</button><button id="save">Save .txt</button></div>
+<p id="status" class="status" role="status"></p>
+</div></div>
+<p class="tip">Read the text before sharing. A copied or downloaded file may remain on your device. Verify any claim against the latest project record.</p>
+</section>
+<textarea aria-label="Text to copy manually" readonly hidden id="fallback"></textarea>
+<section id="product">
+<div><span class="kicker">Coreverda Local Memory MCP</span><h3>Looking through old chats again?</h3><a id="enquire" href="mailto:coreverdaquoterescue@gmail.com?subject=Local%20Memory%20%7C%20Handover%20challenge">Ask about Local Memory ↗</a></div>
+<p>The separate paid tool lets a compatible AI client save and recall project notes and prepare a handover. Version 1.0.0 requires Node.js 24+ and local stdio MCP support. The licence covers one person on their own devices. Notes are stored in plain files. Your client and model provider may process retrieved text.</p>
+</section>
+</main>
+<footer class="row"><span>Coreverda Quote Rescue &amp; AI</span><a href="https://github.com/coreverda-oss/coreverda-mcp-suite/blob/main/docs/handover-challenge.md" id="guide">Text edition on GitHub ↗</a></footer>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const questions=[
+ {title:'Which version?',records:[['09:10','The café approves menu-v6.pdf.'],['09:40','The designer sends v7 with a different price for the lunch special.'],['09:45','The café asks to see the new price before printing.']],ask:'What goes to print?',opts:['Version 6. It has approval.','Version 7. It’s the newest.','Neither yet. Confirm the price and file first.'],answer:2,why:'The café paused the job. Save the condition for restarting it alongside the filename.'},
+ {title:'A missing receipt',records:[['10:20','The café signs off on menu-v7.pdf.'],['10:25','The designer submits the order for 80 copies. The page times out.'],['10:26','No receipt yet. The order history is still loading.']],ask:'What should happen next?',opts:['Check with the printer before trying again.','Submit again. The page timed out.','Mark the menus as ordered.'],answer:0,why:'A timeout leaves the outcome unknown. Record the attempt and check for an existing order before risking a second print run.'},
+ {title:'Friday pickup?',records:[['10:40','The printer confirms one order, M41, for 80 copies of v7.'],['10:42','The café asks for Friday pickup.'],['10:45','The printer has yet to confirm a date.']],ask:'What can you tell the café?',opts:['Your menus will be ready Friday.','80 copies of v7 are confirmed. I’ll check Friday pickup.','We still don’t know if the order went through.'],answer:1,why:'M41 confirms the order. Friday is a request. Save those facts separately so the next person knows what to check.'}
+];
+const names=['Goal','Decision','Evidence','Limit','Next'];
+const hints=['What should happen?','Which choice is current?','What proves it?','What must wait?','Who will check what?'];
+const sample=['Print 80 café menus for the next service.','The café approved menu-v7.pdf at 10:20. It replaces v6.','The printer confirmed one order, M41, for 80 copies at 10:40.','Do not reorder or promise a pickup time. Friday is a request.','The designer will ask the printer for the pickup date on M41.'];
+let turn=0,points=0,answered=false,prior=null;
+const create=(tag,txt)=>{let n=document.createElement(tag);n.textContent=txt;return n};
+function show(builder){
+ el('game').hidden=builder;el('builder').hidden=!builder;
+ el('showQuiz').setAttribute('aria-pressed',String(!builder));el('showBuilder').setAttribute('aria-pressed',String(builder));
+ el('fallback').hidden=true;
+ window.scrollTo(0,0);
+}
+function round(){
+ const q=questions[turn]; answered=false;
+ el('step').textContent='0'+(turn+1)+' / 03';el('title').textContent=q.title;
+ el('notes').replaceChildren(...q.records.map(([when,note])=>{const d=create('div','');d.className='entry';d.append(create('time',when),create('p',note));return d}));
+ el('progressLabel').textContent='Decision '+(turn+1)+' of 3';
+ document.querySelectorAll('.progress span').forEach((s,i)=>s.classList.toggle('current',i<=turn));
+ el('question').textContent=q.ask;el('verdict').hidden=true;
+ el('answers').replaceChildren(...q.opts.map((txt,i)=>{
+ const b=create('button',''); b.append(create('b','ABC'[i]),create('span',txt));
+ b.onclick=()=>{
+ if(answered)return;answered=true;const win=i===q.answer; if(win)points++;
+ Array.from(el('answers').children).forEach((n,j)=>{n.disabled=true;if(j===q.answer)n.className='right';else if(j===i)n.className='wrong'});
+ el('result').textContent=(win?'Correct. ':'Watch out. ')+'The answer is '+'ABC'[q.answer]+'.';
+ el('reason').textContent=q.why;el('next').textContent=turn===2?'See my score →':'Next decision →';
+ el('verdict').hidden=false;el('verdict').focus();el('verdict').scrollIntoView({block:'nearest'});
+ };return b}));
+}
+el('next').onclick=()=>{
+ if(!answered)return;
+ if(++turn<3){round();el('round').scrollIntoView({block:'start'});return}
+ el('round').hidden=true;el('finished').hidden=false;el('score').textContent=points+' / 3';
+ el('outcome').textContent=points===3?'You caught all three.':'Here’s what to keep.';
+ el('lesson').textContent='Record the approved file, the order reference and the question still open. The next chat should check Friday pickup for M41 without ordering again.';
+ el('finished').focus();
+};
+el('restart').onclick=()=>{turn=points=0;el('scoreStatus').textContent='';el('fallback').hidden=true;el('finished').hidden=true;el('round').hidden=false;round();window.scrollTo(0,0)};
+el('showQuiz').onclick=()=>show(false);
+for(const id of ['showBuilder','buildNow','shortcut'])el(id).onclick=()=>show(true);
+const fields=names.map((v,i)=>{
+ const label=create('label',v+' · '+hints[i]);const t=create('textarea','');t.rows=2;t.maxLength=420;t.spellcheck=false;t.autocomplete='off';t.value=sample[i];t.oninput=()=>{prior=null;el('undo').hidden=true;render()};label.append(t);el('fields').append(label);return t;
+});
+const values=()=>fields.map(t=>t.value);
+function render(){
+ const lines=values().map(v=>v.trim().replace(/\s+/g,' '));const count=lines.filter(Boolean).length;
+ el('count').textContent=count+' of 5 filled';el('brief').textContent=names.map((name,i)=>name+' — '+(lines[i]||'[unconfirmed]')).join('\n\n');
+ el('copy').disabled=el('save').disabled=count===0;
+ el('status').textContent=count<5?'Empty lines are marked [unconfirmed].':'Ready for your review.';
+ el('fallback').hidden=true;el('fallback').value='';
+}
+function fill(a){prior=values();fields.forEach((t,i)=>t.value=a[i]);el('undo').hidden=false;render()}
+el('example').onclick=()=>fill(sample);el('clear').onclick=()=>fill(names.map(()=>''));el('undo').onclick=()=>{if(prior)fill(prior);prior=null;el('undo').hidden=true};
+async function copy(text,status,msg){
+ try{await navigator.clipboard.writeText(text);el(status).textContent=msg}
+ catch{el('fallback').value=text;el('fallback').hidden=false;el('fallback').focus();el('fallback').select();el(status).textContent='Select and copy the text below.'}
+}
+el('copy').onclick=()=>copy(el('brief').textContent,'status','Brief copied. Review it before sharing.');
+el('share').onclick=()=>copy('I scored '+points+'/3 on Coreverda’s handover challenge. Would you order the same 80 menus twice? '+el('guide').href,'scoreStatus','Score and link copied. Your brief stays out of the message.');
+el('save').onclick=()=>{const data=new Blob([el('brief').textContent+'\n'],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(data);const a=create('a','');a.download='handover.txt';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);el('status').textContent='Download requested. Check your downloads for handover.txt.'};
+round();render();
+</script>
+</body></html>

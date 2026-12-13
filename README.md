@@ -2,6 +2,8 @@
 
 **Three local Model Context Protocol (MCP) servers for tool discovery, project memory and structured extraction.** The paid ZIPs include source. Setup examples are provided for MCP clients; check your exact client, server versions and permissions before use.
 
+> **Would you order the same print job twice?** [Take the free three-question handover challenge](docs/handover-challenge.md) and keep a five-line brief for your next AI session. No sign-up needed.
+
 Prices, offers, licence scope and availability can change. Follow the product links and check the final checkout total.
 
 | Product | What it addresses | Recorded fixture result | Current price | Product details |
