@@ -8,6 +8,7 @@ Prices, offers, licence scope and availability can change. Follow the product li
 |---|---|---|---|---|
 | **Context Diet MCP** | Tool-schema bloat from connecting many MCP servers | 86 tools: **30,367 → 254** schema tokens per turn (**99.2%** less) | See product page | [Get it](https://coreverda.gumroad.com/l/context-diet-mcp) |
 | **Local Memory MCP** | Agents forgetting between sessions and IDEs | Recall over 500 memories in **~0.07 ms** avg; **99%** fewer tokens than replaying history | See product page | [Get it](https://coreverda.gumroad.com/l/local-memory-mcp) |
+
 The individual release links above are the current references for Context Diet and Local Memory. Check each release page for its price, licence and delivery terms. Source is included in the reviewed individual ZIPs, with test (`npm test`) and benchmark (`npm run bench`) commands.
 
 Local Scrape and the 3-Pack remain historical references below. Their current releases and terms have not been reconciled; purchase is not recommended until their release owners complete that check.
