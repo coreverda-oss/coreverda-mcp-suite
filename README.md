@@ -53,6 +53,8 @@ These destinations are retained for history. Their current release files, claims
 
 Raw results are in [`benchmarks/`](benchmarks/). These are recorded build-machine fixtures (Node 24, linux-x64, 12 Dec 2026), not a guarantee of token bills, latency or compatibility in another workflow. In particular, the response-size result uses lossy compaction. Rerun the relevant harness with representative data and inspect the returned values.
 
+The historical `benchmarks/context-diet-mcp.results.json` file contains `responseCompression.lossless: true`. That label is superseded by the reviewed release's lossy-compaction notes. The raw fixture is retained for provenance.
+
 | Benchmark | Result |
 |---|---|
 | Context Diet: schema tokens per turn, 86 tools / 4 servers (o200k_base) | 30,367 direct → 254 via gateway (99.2%) |
